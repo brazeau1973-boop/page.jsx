@@ -1,0 +1,81 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function JetlagLanding() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-sky-900 via-indigo-900 to-black text-white flex flex-col items-center px-6">
+      {/* Hero */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-4xl text-center mt-24"
+      >
+        <h1 className="text-6xl font-extrabold tracking-tight">✈️ $JETLAG</h1>
+        <p className="mt-4 text-xl text-gray-300">
+          Born Bullish. Landed Rugged.
+        </p>
+        <p className="mt-6 text-lg text-gray-400">
+          The official airline of Solana degens.
+        </p>
+        <div className="mt-8 flex justify-center gap-4">
+          <Button className="rounded-2xl px-6 py-3 text-lg">Buy on Solana</Button>
+          <Button variant="outline" className="rounded-2xl px-6 py-3 text-lg">View Chart</Button>
+        </div>
+      </motion.div>
+
+      {/* Lore Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="max-w-5xl w-full mt-24"
+      >
+        <Card className="bg-white/5 border-white/10 rounded-2xl shadow-xl">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold mb-4">📉 Lore</h2>
+            <p className="text-gray-300 leading-relaxed">
+              $JETLAG was born at 35,000 feet on airplane Wi-Fi. Before the flight:
+              hope, green candles, delusion. After the flight: caffeine, bags, and
+              character development.
+            </p>
+            <p className="mt-4 text-gray-400">
+              If you’ve ever said “I should’ve sold”, congratulations — you’re
+              already a holder.
+            </p>
+          </CardContent>
+        </Card>
+      </motion.div>
+
+      {/* Why Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="max-w-5xl w-full mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
+      >
+        {["Solana-speed losses", "Universal before/after meme", "No utility. Just vibes."].map(
+          (item, i) => (
+            <Card
+              key={i}
+              className="bg-white/5 border-white/10 rounded-2xl shadow-lg"
+            >
+              <CardContent className="p-6 text-center text-gray-300">
+                {item}
+              </CardContent>
+            </Card>
+          )
+        )}
+      </motion.div>
+
+      {/* Footer */}
+      <footer className="mt-24 mb-12 text-center text-gray-500 text-sm">
+        <p>⚠️ Meme coin. No roadmap. No promises. Fasten seatbelt.</p>
+        <p className="mt-2">$JETLAG © Degens at Altitude</p>
+      </footer>
+    </div>
+  );
+}
